@@ -6,6 +6,7 @@ import Evolution from "./pages/Evolution"
 import Brands from "./pages/Brands"
 import News from "./pages/News"
 import Placeholder from "./pages/Placeholder"
+import BrandDetail from "./pages/BrandDetail"
 
 export default function App() {
   return (
@@ -17,7 +18,7 @@ export default function App() {
           <Route path="/vehicles/:slug" element={<Placeholder title="Vehicle Detail" />} />
           <Route path="/evolution" element={<Evolution />} />
           <Route path="/brands" element={<Brands />} />
-          <Route path="/brands/:slug" element={<Placeholder title="Brand Profile" />} />
+          <Route path="/brands/:slug" element={<BrandDetail />} />
           <Route path="/news" element={<News />} />
           <Route path="/news/:slug" element={<Placeholder title="Article" />} />
           <Route path="/videos" element={<Placeholder title="Waveline Media" />} />

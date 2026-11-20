@@ -1,69 +1,79 @@
-import Hero from "../components/home/Hero"
-import SectionHeading from "../components/home/SectionHeading"
-import CarOfTheDay from "../components/home/CarOfTheDay"
-import VehicleGrid from "../components/vehicle/VehicleGrid"
-import { vehicles } from "../lib/mock/vehicles"
-import { brands } from "../lib/mock/brands"
-import { articles } from "../lib/mock/articles"
 import { Link } from "react-router-dom"
+import { motion, useScroll, useTransform } from "framer-motion"
+import { useRef } from "react"
 
-export default function Home() {
+export default function Hero() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
+
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"])
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "40%"])
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+
   return (
-    <div>
-      <Hero />
+    <section ref={ref} className="relative flex min-h-[85vh] items-center justify-center overflow-hidden">
+      <motion.div
+        style={{ y: bgY }}
+        className="absolute inset-0 bg-cover bg-center"
+        initial={{ scale: 1.15 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div
+          className="h-full w-full bg-cover bg-center"
+          style={{
+            backgroundImage:
+              "url('https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1600&q=80')",
+          }}
+        />
+      </motion.div>
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black" />
 
-      <section className="mx-auto max-w-7xl px-5 py-16">
-        <SectionHeading title="Featured Vehicles" ctaTo="/vehicles" />
-        <VehicleGrid vehicles={vehicles} />
-      </section>
+      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="relative z-10 mx-auto max-w-4xl px-5 text-center">
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-4 text-sm font-medium uppercase tracking-[0.3em] text-white/60"
+        >
+          Kenya · East Africa · Global
+        </motion.p>
 
-      <CarOfTheDay />
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl"
+        >
+          THE WORLD OF MOTORS,<br />IN MOTION.
+        </motion.h1>
 
-      <section className="mx-auto max-w-7xl px-5 py-16">
-        <SectionHeading title="Automotive Brands" ctaTo="/brands" />
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {brands.map((b) => (
-            <Link
-              key={b.id}
-              to={`/brands/${b.slug}`}
-              className="flex flex-col items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] p-8 transition-colors hover:border-white/25"
-            >
-              <img src={b.logo} alt={b.name} className="h-10 w-auto opacity-80 invert" />
-              <span className="mt-3 text-sm text-white/60">{b.name}</span>
-            </Link>
-          ))}
-        </div>
-      </section>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="mx-auto mt-6 max-w-xl text-white/60"
+        >
+          Automotive media, vehicle discovery and marketplace — built for people who love vehicles.
+        </motion.p>
 
-      <section className="mx-auto max-w-7xl px-5 py-16">
-        <SectionHeading title="Latest Automotive News" ctaTo="/news" />
-        <div className="grid gap-6 sm:grid-cols-3">
-          {articles.map((a) => (
-            <Link key={a.id} to={`/news/${a.slug}`} className="group overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
-              <div className="aspect-video overflow-hidden">
-                <img src={a.image} alt={a.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              </div>
-              <div className="p-4">
-                <p className="text-xs uppercase tracking-wide text-accent">{a.category}</p>
-                <h3 className="mt-2 font-semibold leading-snug">{a.title}</h3>
-                <p className="mt-2 text-xs text-white/40">{a.date}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="border-t border-white/10 bg-white/[0.02] py-16">
-        <div className="mx-auto max-w-7xl px-5 text-center">
-          <h2 className="text-2xl font-bold sm:text-3xl">Partner With Waveline Motors</h2>
-          <p className="mx-auto mt-3 max-w-xl text-white/50">
-            Featured placements, dealership pages, and automotive marketing packages for your business.
-          </p>
-          <Link to="/partner-with-us" className="mt-6 inline-block rounded-full bg-accent px-6 py-3 text-sm font-semibold">
-            Partner With Us
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+        >
+          <Link to="/vehicles" className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-black hover:bg-white/90">
+            Explore Vehicles
           </Link>
-        </div>
-      </section>
-    </div>
+          <Link to="/evolution" className="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold hover:bg-white/10">
+            Discover Automotive History
+          </Link>
+          <Link to="/for-sale" className="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold hover:bg-white/10">
+            Vehicles For Sale
+          </Link>
+        </motion.div>
+      </motion.div>
+    </section>
   )
 }
